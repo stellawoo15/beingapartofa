@@ -1,0 +1,79 @@
+		*{
+ margin : 0;
+ padding: 0;
+ box-sizing: border-box;
+}
+
+
+@media screen and (max-width: 704px) {
+}
+
+
+body { margin : 50px;
+		color: gray;
+		background-color: #F2FCFF;
+	}
+
+.closedbox {
+    position: absolute;
+    left: 20%; /* 가로 위치 (px 또는 %로 조절) */
+    top: 30%;  /* 세로 위치 (px 또는 %로 조절) */
+    transform: translate(-50%, -50%); /* 기준점을 이미지 중앙으로 맞춤 */
+    z-index: 10;
+    cursor: pointer;
+}
+
+.closedbox.is-hidden {
+	display: none;
+}
+
+.closedbox img {
+    width: 250px; /* 박스 이미지 가로 크기 (원하는 크기로 조절) */
+    max-width: 90vw; /* 화면이 좁아질 때 넘치지 않게 제한 */
+    height: auto; /* 원본 비율 유지 */
+    display: block;
+}
+
+.bird{
+    position: absolute;
+    left: 20%; /* 가로 위치 (px 또는 %로 조절) */
+    top: 15%;  /* 세로 위치 (px 또는 %로 조절) */
+    transform: translate(-50%, -50%); /* 기준점을 이미지 중앙으로 맞춤 */
+    z-index: 20;
+    display: none;
+}
+
+.bird.is-visible {
+	display: block;
+}
+
+
+.bird img {
+    width: 100px; /* 박스 이미지 가로 크기 (원하는 크기로 조절) */
+    max-width: 90vw; /* 화면이 좁아질 때 넘치지 않게 제한 */
+    height: auto; /* 원본 비율 유지 */
+    display: block;
+}
+
+
+.openedbox {
+    position: absolute;
+    left: 20%; /* 가로 위치 (px 또는 %로 조절) */
+    top: 30%;  /* 세로 위치 (px 또는 %로 조절) */
+    transform: translate(-50%, -50%); /* 기준점을 이미지 중앙으로 맞춤 */
+    z-index: 10;
+    display: none;
+}
+
+.openedbox.is-visible {
+	display: block;
+}
+
+
+
+.openedbox img {
+    width: 300px; /* 박스 이미지 가로 크기 (원하는 크기로 조절) */
+    max-width: 90vw; /* 화면이 좁아질 때 넘치지 않게 제한 */
+    height: auto; /* 원본 비율 유지 */
+    display: block;
+}

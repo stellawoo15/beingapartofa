@@ -12,3 +12,257 @@ body { margin : 20px;
 		color: gray;
 		background-color: #FFFFF2;
 	}
+
+
+/* 1. 상자(액자) 크기와 화면 속 위치 조절 */
+.greenground {
+    position: relative;
+    width: 400px;           /* 상자 전체의 가로 크기 (원하는 숫자로 조절) */
+    margin-top: 300px;       /* 위쪽에서 띄우는 거리 */
+    margin-left: 200px;      /* 왼쪽에서 띄우는 거리 (가운데 정렬을 원하면 margin: 50px auto; 사용) */
+}
+
+/* 2. 상자 안의 이미지 크기 조절 */
+.greenground img {
+	position: relative;
+	z-index: 1;
+    width: 100%;            /* 상자 크기에 딱 맞춰서 채움 */
+    height: auto;           /* 비율 유지 */
+    display: block;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none; /* 드래그 잔상 방지 */
+}
+
+/* 투명 상자 위치 및 크기 조절 */
+.emptybox {
+    position: absolute;
+    width: 350px;               /* 상자의 가로 크기 (원하시는 대로 조절) */
+    left: 50%;                  /* 바닥의 가로 가운데로 이동 */
+    transform: translateX(-50%);/* 상자 자체 너비의 절반만큼 당겨서 완벽한 정중앙 정렬 */
+    top: -60px;                 /* 마이너스(-) 값을 조절해 바닥 위로 튀어나오는 높이 설정 */
+    z-index: 20;                /* 바닥보다 위에 보이도록 설정 */
+}
+
+.emptybox img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* h 이미지 위치 및 크기 조절 (스케치의 레몬 자리) */
+.h {
+    position: absolute;
+    width: 50px;        /* h 이미지의 가로 크기 (원하시는 대로 조절) */
+    bottom: 25px;       /* 바닥 아래쪽 끝에서 위로 띄우는 거리 */
+    right: 45px;        /* 바닥 오른쪽 끝에서 왼쪽으로 띄우는 거리 */
+    z-index: 15;        /* 바닥(1)보다 위에 보이도록 설정 */
+}
+
+.h img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+
+/* 말풍선 */
+.yellowcloud {
+    position: absolute;
+    width: 150px;        /* h 이미지의 가로 크기 (원하시는 대로 조절) */
+    bottom: 150px;       /* 바닥 아래쪽 끝에서 위로 띄우는 거리 */
+    right: -150px;        /* 바닥 오른쪽 끝에서 왼쪽으로 띄우는 거리 */
+    z-index: 15;        /* 바닥(1)보다 위에 보이도록 설정 */
+}
+
+.h img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+
+
+.blueisred {
+    position: absolute;
+    top: 40%;               /* 세로 정중앙 (살짝 위로 올리려면 40~45% 추천) */
+    left: 90%;              /* 가로 정중앙 */
+    transform: translate(-50%, -50%); /* 완벽한 가운데 정렬 */
+    width: 120%;             /* 텍스트 너비 제한 */
+    text-align: left;     /* 글자 가운데 정렬 */
+    font-size: 12px;        /* 글자 크기 */
+    color: #75756A;            /* 글자 색상 */
+    z-index: 20;            /* 말풍선 이미지보다 위에 오도록 설정 */
+}
+
+/* 파란 태양 이미지 위치 및 크기 조절 */
+.bluesun {
+    position: absolute;
+    width: 100px;            /* 파란 태양의 가로 크기 (원하는 크기로 조절) */
+    bottom: -50px;           /* 화면 아래에서 띄우는 거리 (말풍선보다 아래에 오도록 조절) */
+    right: -300px;           /* 화면 오른쪽에서 띄우는 거리 */
+    z-index: 15;            /* 배경보다 위에 오도록 설정 */
+    /* perspective: 600px;       입체감 */
+
+}
+
+.bluesun img {
+    width: 100%;
+    height: auto;
+    display: block;
+    /* 입체감 transform-style: preserve-3d; */
+    /* 3초 동안 일정한 속도로 무한 회전 */
+    animation: spinVertical 3s linear infinite;
+
+}
+
+/* 세로 중심선(Y축) 기준 360도 회전 애니메이션 정의 */
+@keyframes spinVertical {
+    0% {
+        transform: rotateY(0deg);
+    }
+    100% {
+        transform: rotateY(360deg);
+    }
+}
+
+/* 원기둥(circle) 받침대 위치 및 크기 조절 */
+.circle {
+    position: absolute;
+    width: 70px;            /* 스케치 비율에 맞춘 원기둥 너비 */
+    bottom: -130px;         /* 파란 태양(-50px)보다 더 아래쪽으로 내린 위치 */
+    right: -285px;          /* 파란 태양(width: 100px, right: -300px)과 가로 중심선을 맞춘 위치 */
+    z-index: 14;            /* 파란 태양(15)보다 살짝 뒤에 놓이도록 설정 */
+}
+
+.circle img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+
+/* 원기둥(circle) 아래에 위치할 질문 문구 스타일 */
+.question-text {
+    position: absolute;
+    left: 50%;                  /* circle의 가로 정중앙 기준 */
+    transform: translateX(-50%);/* 텍스트 너비의 절반만큼 당겨서 완벽한 중앙 정렬 */
+    bottom: -45px;              /* 원기둥 이미지 바로 아래에서 띄우는 거리 */
+    font-size: 13px;            /* 스케치 비율에 맞는 글자 크기 */
+    color: #75756A;                /* 글자 색상 */
+    text-align: center;         /* 가운데 정렬 */
+    white-space: nowrap;        /* 줄바꿈 없이 한 줄로 유지 */
+    z-index: 20;                /* 배경보다 위에 보이도록 설정 */
+}
+
+
+/* 원기둥(circle) 기준 오른쪽 옆에 위치할 텍스트 스타일 */
+.pointdirection {
+    position: absolute;
+    left: 400%;                 /* circle 너비 기준 오른쪽 바깥으로 이동 (100%는 우측 끝, 105%는 약간 여유 간격) */
+    top: 80%;                   /* 원기둥 세로 기준 정중앙 */
+    transform: translateY(-50%);/* 세로 정중앙 맞춤 */
+    font-size: 13px;            /* 글자 크기 (원하는 크기로 조절) */
+    color: #75756A;                /* 글자 색상 */
+    white-space: nowrap;        /* 줄바꿈 없이 한 줄로 유지 */
+    z-index: 20;                /* 배경보다 위에 보이도록 설정 */
+}
+
+/* door 이미지 */
+.door {
+    position: absolute;
+    bottom: 24px;               /* 텍스트 바로 위쪽으로 띄우는 거리 (글자와 겹치면 숫자를 키우세요) */
+    left: 50%;                  /* 텍스트 박스 가로 기준 정중앙 */
+    transform: translateX(-50%);/* 완벽한 중앙 정렬 */
+    transform-origin: left center;
+    display: block;
+    z-index: 20;
+    transition: transform 0.3s ease; /* 👈 커서를 올렸을 때 부드럽게 변하도록 설정 */
+}
+.door img {
+    width: 150px;
+    max-width: none;
+    height: auto;
+    display: block;
+
+}
+/* 커서를 올렸을 때 가로로 좁아지는 효과 (3번째 -> 4번째 이미지 느낌) */
+.door:hover {
+    transform: translateX(-50%) scaleX(0.55); /* 👈 가로 비율을 55%로 축소 (원하는 비율로 조절 가능) */
+    cursor: pointer;
+}
+
+
+
+
+
+
+.highlight {
+    background-color: #DDF5D3; /* 밝은 파란색(스카이블루) 형광펜 색상 */
+    color: #75756A;                /* 글자 색상은 기존 빨간색 유지 */
+    padding: 2px 4px;          /* 형광펜 영역의 좌우 여백을 살짝 줌 */
+}
+
+
+/* 이전으로 가기 화살표 */
+.tol {
+    position: fixed;            /* 또는 부모 기준이면 position: absolute; */
+    bottom: 60px;
+    left: 50.5%;
+    transform: translateX(-100%); /* 자기 너비만큼 왼쪽으로 당겨 오른쪽 변이 중심선(50%)에 닿도록 함 */
+    z-index: 30;   
+}
+
+/* 다음으로 가기 화살표 */
+.tor {
+    position: fixed;            /* 또는 부모 기준이면 position: absolute; */
+    bottom: 54px;
+    left: 50%;
+    transform: translateX(-8px, 1px);     /* 왼쪽 변이 중심선(50%)에서 바로 시작하도록 배치 */
+    z-index: 30;
+}
+
+/* 크기 */
+.tol img,
+.tor img {
+    width: 60px;
+    height: auto;
+    display: block;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

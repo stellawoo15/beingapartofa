@@ -217,3 +217,33 @@ h6 a:hover {
     }
 }
 
+/* 이전으로 가기 화살표 */
+.tol {
+    position: fixed;            /* 또는 부모 기준이면 position: absolute; */
+    bottom: 60px;
+    left: 50.5%;
+    transform: translateX(-100%); /* 자기 너비만큼 왼쪽으로 당겨 오른쪽 변이 중심선(50%)에 닿도록 함 */
+    z-index: 30;   
+}
+
+/* 다음으로 가기 화살표 */
+.tor {
+    position: fixed;            /* 또는 부모 기준이면 position: absolute; */
+    bottom: 54px;
+    left: 50%;
+    transform: translateX(-8px, 1px);     /* 왼쪽 변이 중심선(50%)에서 바로 시작하도록 배치 */
+    z-index: 30;
+}
+
+/* 크기 */
+.tol img,
+.tor img {
+    width: 60px;
+    height: auto;
+    display: block;
+}
+
+
+
+
+

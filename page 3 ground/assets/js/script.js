@@ -50,8 +50,39 @@ document.addEventListener("DOMContentLoaded", () => {
         activeClone.style.top = e.pageY + "px";
     });
 
-    // 3. 마우스 클릭을 떼면 고정[cite: 11]
-    document.addEventListener("mouseup", () => {
-        activeClone = null;
-    });
+
+  // 3. 마우스 클릭을 떼면 고정
+document.addEventListener("mouseup", () => {
+    if (activeClone) {
+        onIslandPlaced(activeClone);
+    }
+    activeClone = null;
 });
+});
+
+
+const TARGET_COUNT = 7;          // 완료 기준: 섬 7개
+const NEXT_PAGE_URL = "../page 5 moon/index.html"; // 이동할 다음 페이지 경로 (실제 경로로 수정)
+
+let placedCount = 0;
+let isNavigating = false;        // 중복 이동 방지용 플래그
+
+// 섬(복제본) 하나가 화면에 배치(드롭) 완료되었을 때 호출할 함수
+function onIslandPlaced(islandEl) {
+    if (isNavigating) return;
+
+    // 이미 카운트된 섬을 다시 움직이는 경우 중복 카운트를 막고 싶다면 dataset으로 체크
+    if (!islandEl.dataset.counted) {
+        islandEl.dataset.counted = "true";
+        placedCount += 1;
+    }
+
+    // 7개 완료 시 다음 페이지로 이동
+    if (placedCount >= TARGET_COUNT) {
+        isNavigating = true;
+
+        setTimeout(() => {
+            window.location.href = NEXT_PAGE_URL;
+        }, 900); // 0.9초 뒤 이동 (원하는 시간으로 ms 단위 조절)
+    }
+}

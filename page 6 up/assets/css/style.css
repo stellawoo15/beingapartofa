@@ -1,0 +1,187 @@
+		*{
+ margin : 0;
+ padding: 0;
+ box-sizing: border-box;
+}
+
+
+@media screen and (max-width: 704px) {
+}
+
+
+/* 텍스트 묶음 위치 조절 */
+.text-block {
+    position: absolute;
+    left: 120px;
+    top: 14%;
+    max-width: 520px;           /* 글자가 세로로 길게 찢어지지 않게 가로 폭 확보 */
+    z-index: 20;
+}
+
+.text-block h5 {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* '단상에 ~ 움직일 힘]' 구간 살짝 기울이기 */
+.quote-tilt {
+    font-style: italic;
+    display: inline;            /* 세로로 길게 늘어지는 현상 방지 */
+    transform: skewX(-8deg);
+}
+
+.highlight {
+    background-color: #eaf5fa; /* 밝은 파란색(스카이블루) 형광펜 색상 */
+    color: red;                /* 글자 색상은 기존 빨간색 유지 */
+    padding: 2px 4px;          /* 형광펜 영역의 좌우 여백을 살짝 줌 */
+    animation: textBlink 2.2s ease-in-out infinite;
+}
+
+/* [] 안 텍스트 부드러운 깜빡임 */
+@keyframes textBlink {
+    0%, 49% {
+        opacity: 1;
+    }
+    50%, 100% {
+        opacity: 0.25;
+    }
+}
+
+/* 타이핑 커서 깜빡임 효과 */
+.typing-cursor {
+    display: inline-block;
+    margin-left: 2px;
+    color: #75756A;
+    font-weight: 400;
+    animation: cursorBlink 1.1s infinite;
+}
+
+@keyframes cursorBlink {
+    0%, 49% {
+        opacity: 1;
+    }
+    50%, 100% {
+        opacity: 0;
+    }
+}
+.sub-note {
+    font-size: 12.5px;
+    opacity: 0.9;
+}
+
+
+/* up2 이미지 위치 및 크기 조절 */
+.up2 {
+    position: absolute;
+    left: 50%;                  /* 가로 위치 (px 또는 %로 조절) */
+    top: 80%;                   /* 세로 위치 (위아래로 움직이려면 조절) */
+    transform: translate(-50%, -50%); /* 기준점을 이미지 중앙으로 맞춤 */
+    z-index: 10;
+}
+
+.up2 img {
+    width: 600px;               /* 이미지 가로 크기 (원하는 크기로 조절) */
+    height: auto;               /* 원본 비율 유지 */
+    display: block;
+}
+
+
+.drift-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 15;
+    overflow: hidden;
+}
+
+.drift-item {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 75px;                /* 기본 크기 (원하는 크기로 조절) */
+    height: auto;
+    will-change: left, top, transform;
+    transition: left 4.5s ease-in-out, top 4.5s ease-in-out, transform 4.5s ease-in-out;
+    pointer-events: auto;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-drag: none;
+    touch-action: none;
+}
+
+.drift-item.is-dragging {
+    cursor: grabbing;
+    z-index: 50;
+    transition: none !important;
+}
+
+.drift-item.is-pinned {
+    cursor: grab;
+    z-index: 25;
+    transition: none !important;
+}
+
+
+
+/* 이전으로 가기 화살표 */
+.tol {
+    position: fixed;            /* 또는 부모 기준이면 position: absolute; */
+    bottom: 60px;
+    left: 50.5%;
+    transform: translateX(-100%); /* 자기 너비만큼 왼쪽으로 당겨 오른쪽 변이 중심선(50%)에 닿도록 함 */
+    z-index: 30;   
+}
+
+/* 다음으로 가기 화살표 */
+.tor {
+    position: fixed;            /* 또는 부모 기준이면 position: absolute; */
+    bottom: 54px;
+    left: 50%;
+    transform: translateX(-8px, 1px);     /* 왼쪽 변이 중심선(50%)에서 바로 시작하도록 배치 */
+    z-index: 30;
+}
+
+/* 크기 */
+.tol img,
+.tor img {
+    width: 60px;
+    height: auto;
+    display: block;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@keyframes motifDrift {
+    0% {
+        transform: translate(-50%, -50%) translate(0px, 0px) rotate(0deg);
+    }
+    50% {
+        transform: translate(-50%, -50%) translate(calc(var(--dx, 10px) * 0.5), calc(var(--dy, -10px) * -0.5)) rotate(calc(var(--rot, 4deg) * -0.5));
+    }
+    100% {
+        transform: translate(-50%, -50%) translate(var(--dx, 10px), var(--dy, -10px)) rotate(var(--rot, 4deg));
+    }
+}
+
+
+
