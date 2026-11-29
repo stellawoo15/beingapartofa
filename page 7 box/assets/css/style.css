@@ -77,3 +77,126 @@ body { margin : 50px;
     height: auto; /* 원본 비율 유지 */
     display: block;
 }
+
+
+.gallery-img {
+    position: absolute;
+    height: auto;
+    display: block;
+    z-index: 12;
+    opacity: 0.5;
+    visibility: hidden;
+    pointer-events: none;
+    /* 상자 위쪽에서 작게 시작해 본 위치로 쏟아져 내려오는 느낌 */
+    transform: translate(-50%, calc(-50% - 36px)) scale(0.96);
+    transition:
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.2s ease,
+        visibility 0.2s ease;
+}
+
+.gallery-img.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+
+
+
+/* 상자 아래 이미지들 */
+.img-1 {
+    left: 22%;
+    top: 43%;
+    width: 400px;
+}
+
+.img-2 {
+    left: 34%;
+    top: 68%;
+    width: 300px;
+}
+
+.img-3 {
+    left: 48%;
+    top: 74%;
+    width: 250px;
+}
+
+.img-4 {
+    left: 58%;
+    top: 78%;
+    width: 150px;
+}
+
+.img-5 {
+    left: 88%;
+    top: 56%;
+    width: 265px;
+}
+
+
+
+.note {
+    position: absolute;
+    left: 38%; /* 첫 번째 사진(.ing-1) 오른쪽 옆 가로 위치 */
+    top: 38%;  /* 세로 위치 (위아래로 옮기려면 % 또는 px 조절) */
+    font-size: 11.5px; /* 스케치처럼 작고 담백한 텍스트 크기 */
+    line-height: 1.55;
+    color: #555555;
+    z-index: 15;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.note.is-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.highlight {
+    background-color: #DDF5D3; /* 밝은 파란색(스카이블루) 형광펜 색상 */
+    color: #75756A;                
+    padding: 2px 4px;          /* 형광펜 영역의 좌우 여백을 살짝 줌 */
+}
+
+
+
+
+/* 이전으로 가기 화살표 */
+.tol {
+    position: fixed;            /* 또는 부모 기준이면 position: absolute; */
+    bottom: 60px;
+    left: 50.5%;
+    transform: translateX(-100%); /* 자기 너비만큼 왼쪽으로 당겨 오른쪽 변이 중심선(50%)에 닿도록 함 */
+    z-index: 30;   
+}
+
+/* 다음으로 가기 화살표 */
+.tor {
+    position: fixed;            /* 또는 부모 기준이면 position: absolute; */
+    bottom: 54px;
+    left: 50%;
+    transform: translateX(-8px, 1px);     /* 왼쪽 변이 중심선(50%)에서 바로 시작하도록 배치 */
+    z-index: 30;
+}
+
+/* 크기 */
+.tol img,
+.tor img {
+    width: 60px;
+    height: auto;
+    display: block;
+}
+
+
+
+
+
+
+
+
+
+
