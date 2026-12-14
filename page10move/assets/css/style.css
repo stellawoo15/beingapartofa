@@ -1,0 +1,237 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: black;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    overflow: hidden; /* 화면 밖으로 흘러가는 이미지 잔상/스크롤 방지 */
+}
+
+/* 스케치의 회색 캔버스 프레임 */
+.motion-stage {
+    position: relative;
+    width: min(920px, 92vw);
+    aspect-ratio: 4 / 3;
+    background-color: #525252;
+    border: 5px solid #5c5c5c;
+    transition: background-color 0.25s ease;
+}
+
+/* 연결되었을 때 캔버스 배경색 변경 */
+.motion-stage.is-powered {
+    background-color: #8f8f8f;
+}
+
+/* 상단 좌측 문구 (기본 상태: 불 꺼짐) */
+.motion-caption {
+    position: absolute;
+    top: 28px;
+    left: 32px;
+    z-index: 3;
+    background-color: #f7f6f2;
+    color: red;
+    font-size: 13px;
+    line-height: 1.4;
+    padding: 2px 10px;
+    transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+/* 불이 켜졌을 때 캡션 글자색과 배경색 변경 */
+.motion-stage.is-powered .motion-caption {
+    background-color: black;
+    color: #DEF9FF;
+}
+
+/* 왼쪽 하단 플러그 이미지 */
+.plug2 {
+    position: absolute;
+    bottom: 21%;
+    left: 17%;
+    z-index: 2;
+    width: 30px;
+    background-color: white;
+}
+
+.plug2 img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* 오른쪽 스탠드 조명 이미지 */
+.light {
+    position: absolute;
+    top: 46%;
+    right: 11%;
+    z-index: 2;
+    width: 220px;
+    background: transparent;
+}
+
+/* 사각형 외곽선 자국 없이 조명 뒤에서 은은하게 퍼지는 빛 */
+.light::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 34%;
+    width: 260px;
+    height: 260px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(255, 250, 224, 0.78) 0%,
+        rgba(255, 232, 150, 0.35) 45%,
+        rgba(255, 232, 150, 0) 72%
+    );
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+    transition: opacity 0.25s ease;
+}
+
+.motion-stage.is-powered .light::before {
+    opacity: 1;
+}
+
+.light img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    background: transparent;
+    transition: filter 0.25s ease;
+}
+
+.motion-stage.is-powered .light img {
+    filter: brightness(1.5) contrast(1.02);
+}
+
+/* 회색 박스 중간 일렬 배열 (기본 상태: 숨김) */
+.image-row {
+    position: absolute;
+    left: 50%;
+    top: 35%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: calc(100% - 80px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+/* 불이 켜짐과 동시에 이미지들 표시 */
+.motion-stage.is-powered .image-row {
+    opacity: 1;
+    visibility: visible;
+}
+
+.image-row img {
+    display: block;
+    width: auto;
+    height: 80px;
+    object-fit: contain;
+}
+
+/* ── 검은 배경 위 주변 이미지들 (3초 뒤 등장 + 무한 루프 이동) ── */
+.side-img {
+    position: fixed;
+    z-index: 1;
+    object-fit: contain;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.35s ease 0s, visibility 0s linear 0.35s;
+}
+
+/* 불이 켜졌을 때: 3초 뒤 부드럽게 등장 */
+body.is-powered .side-img,
+body:has(.motion-stage.is-powered) .side-img {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1) 3s, visibility 0s linear 3s;
+}
+
+
+/* 줄 자체 색 변경: stroke 값만 원하는 색상으로 수정 */
+.cord-svg #cordPath {
+    stroke: #EDEDED;
+    stroke-width: 2.5;
+}
+
+/* 드래그할 줄의 맨 왼쪽 끝 이미지 컨테이너 */
+.cord-tip {
+    position: absolute;
+    left: 22%;
+    bottom: 21%;
+    transform: translate(-50%, 50%);
+    z-index: 4;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    transition: transform 0.15s ease;
+}
+
+.cord-tip img {
+    display: block;
+    width: 34px;
+    height: auto;
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+.cord-tip:hover {
+    transform: translate(-50%, 50%) scale(1.08);
+}
+
+.cord-tip.is-dragging {
+    cursor: grabbing;
+    transform: translate(-50%, 50%) scale(1.12);
+}
+
+/* plug2에 꽂혀 불이 켜졌을 때 */
+.cord-tip.is-plugged {
+    cursor: pointer;
+}
+
+@media screen and (max-width: 704px) {
+    .motion-caption {
+        font-size: 12px;
+        top: 16px;
+        left: 16px;
+    }
+
+    .plug2 {
+        width: 48px;
+    }
+
+    .light {
+        width: 150px;
+    }
+
+    .light::before {
+        width: 185px;
+        height: 185px;
+    }
+
+    .image-row {
+        gap: 6px;
+        width: calc(100% - 32px);
+    }
+
+    .image-row img {
+        height: 40px;
+    }

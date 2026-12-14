@@ -26,7 +26,7 @@
 
 <div class="word">
     <img src="https://d2w9rnfcy7mm78.cloudfront.net/53443685/original_4201f4c01330c3e9574f76a7bb634fa3.png?1795966797?bc=0" alt="word">    <h5 class="note">
-            콘센트를 연결해주세요.
+            콘센트를 연결해주세요!
         </h5>
 </div>
 
@@ -60,6 +60,10 @@
     </div>
 </div>
 
+<svg class="connection-line" aria-hidden="true">
+    <path class="connection-line__path" d=""></path>
+</svg>
+
 
 
 </div>
@@ -71,6 +75,17 @@
         </div>
     </div>
     
+
+<!-- 팝업창 -->
+    <div class="next-popup" id="nextPagePopup" aria-hidden="true">
+    <div class="next-popup__backdrop"></div>
+    <div class="next-popup__window" role="dialog" aria-modal="true">
+        <button type="button" class="next-popup__close" aria-label="닫기">×</button>
+        <iframe class="next-popup__frame" src="../page9popup/index.html" title="popup"></iframe>
+    </div>
+</div>
+<!-- 팝업창 -->
+
 
 
     <script src="assets/js/script.js"></script>

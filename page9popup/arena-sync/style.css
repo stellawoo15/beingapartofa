@@ -1,0 +1,82 @@
+		*{
+ margin : 0;
+ padding: 0;
+ box-sizing: border-box;
+}
+
+body {
+    margin: 20px;
+    font-size: 10px;
+    color: red;
+    background-color: #525250;}
+
+.arena-gallery {
+  margin-left: 10px;
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 150px;
+}
+
+
+img {
+  width: 100px;
+  height: auto;
+  display: block;
+}
+
+@keyframes arrowBlink {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.1;
+        transform: scale(1.06);
+    }
+}
+
+.arena-gallery a.is-next-trigger,
+.arena-gallery a.is-next-trigger img {
+    cursor: pointer;
+}
+
+.arena-gallery a.is-next-trigger {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    margin-left: 180px; /* 화살표+글씨 세트를 오른쪽으로 이동 */
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.arena-gallery a.is-next-trigger img {
+    cursor: pointer;
+    animation: arrowBlink 1.8s ease-in-out infinite;
+    will-change: opacity, transform;
+    width: 140px;
+    height: auto;
+    margin-left: 0; /* 기존 img 쪽에 있던 margin-left는 a로 이동 */
+}
+
+.arena-gallery a.is-next-trigger:hover img {
+    animation: none;
+    opacity: 1;
+    transform: scale(1.08);
+}
+
+.arena-gallery .next-trigger-label {
+    position: absolute;
+    top: -24px; /* 화살표 바로 위 간격 (위/아래 미세조절: -18px ~ -32px) */
+    left: 47%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 11px;
+    line-height: 1.2;
+    color: red;
+    background-color: #E8FFE8;
+    padding: 2px 6px;
+    border-radius: 15px;
+    pointer-events: none;
+}
